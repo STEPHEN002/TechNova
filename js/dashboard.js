@@ -70,3 +70,29 @@ $('exit').onclick = () => {
   ['sales','saleItems','expenses','losses','stockPurchases','stockMovements','suppliers','customers','feedback','dailyReports','activityLogs']
     .forEach(t => DB.set(t, DB.get(t).filter(r => waiting.has(r.id))));
 };
+
+// Admin view of what the attendant has entered, plus a way into the entry screen
+const link = Object.assign(document.createElement('a'), { href: 'attendant.html', textContent: 'Sales and data entry' });
+$('exit').before(link);
+const log = Object.assign(document.createElement('section'), { className: 'panel' });
+log.style.cssText = 'margin-top:12px;overflow-x:auto';
+document.querySelector('main').append(log);
+function records() {
+  const [a, b] = range();
+  const product = id => DB.get('products').find(p => p.id === id)?.name || id;
+  const sold = id => DB.get('saleItems').filter(i => i.saleId === id).map(i => `${i.name} x${i.qty}`).join(', ');
+  const rows = [
+    ...between(DB.get('sales'), a, b).map(s => [s.date + ' ' + (s.time || ''), 'Sale', sold(s.id), ugx(s.total)]),
+    ...between(DB.get('expenses'), a, b).map(e => [e.date, 'Expense', e.description, ugx(e.amount)]),
+    ...between(DB.get('stockPurchases'), a, b).map(p => [p.date, 'Stock received', `${product(p.productId)} x${p.qty}`, ''])
+  ].sort((x, y) => y[0].localeCompare(x[0]));
+  log.innerHTML = `<h3>Attendant records (${rows.length})</h3><table style="width:100%;text-align:left"></table>`;
+  const table = log.querySelector('table');
+  [['Date', 'Type', 'Details', 'Amount'], ...rows.slice(0, 50)].forEach(r => {
+    const tr = table.insertRow();
+    r.forEach(v => tr.insertCell().textContent = v);
+  });
+}
+['period', 'from', 'to'].forEach(id => $(id).addEventListener('change', records));
+window.addEventListener('tn-change', records);
+records();
