@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechNova | Attendant</title>
+<link rel="stylesheet" href="css/style.css">
+<style>form.panel{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:end}form.panel h3{width:100%;margin:0}table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid var(--line)}#receipt{display:none}@media print{main,dialog{display:none}#receipt{display:block;color:#000;font-family:monospace;white-space:pre-wrap}}</style>
+</head>
+<body>
+<main>
+  <header><h1>TechNova Attendant</h1><span id="status" class="badge">Offline</span><button id="sync">Sync now</button><button id="setup">Connect Sheets</button><button id="admin">Admin</button></header>
+  <form class="panel" id="addForm"><h3>New sale</h3><select id="item" required></select><input id="qty" type="number" min="1" value="1" required><button>Add item</button></form>
+  <form class="panel" id="saleForm">
+    <table id="cart"></table>
+    <label>Discount <input id="discount" type="number" min="0" value="0"></label>
+    <label>Amount paid <input id="paid" type="number" min="0" required></label>
+    <label>Method <select id="method"><option>Cash</option><option>Mobile Money</option><option>Bank transfer</option><option>Other</option></select></label>
+    <label>Customer <input id="customer"></label>
+    <b id="total"></b><button>Complete sale</button>
+  </form>
+  <form class="panel" id="expForm"><h3>Record expense</h3><input id="desc" placeholder="Description" required>
+    <select id="cat"><option>Transport</option><option>Electricity</option><option>Internet subscription</option><option>Water</option><option>Rent</option><option>Staff salaries</option><option>Stationery restocking</option><option>Printing materials</option><option>Equipment maintenance</option><option>Other</option></select>
+    <input id="amount" type="number" min="1" placeholder="Amount (UGX)" required><button>Save expense</button></form>
+  <form class="panel" id="stockForm"><h3>Receive stock</h3><select id="product" required></select><input id="received" type="number" min="1" placeholder="Quantity" required><button>Save stock</button></form>
+</main>
+<div id="receipt"></div>
+<dialog id="dlg"><form method="dialog"><h3>Connect Google Sheets</h3><label>Web app URL <input id="url" type="url"></label><label>Access key <input id="key" type="password"></label><button value="save">Save and sync</button> <button value="cancel">Cancel</button></form></dialog>
+<dialog id="codeDlg"><form method="dialog"><h3>Admin</h3><label>Secret code <input id="code" type="password" autocomplete="off"></label><button value="ok">Open dashboard</button> <button value="cancel">Cancel</button></form><p id="codeMsg"></p></dialog>
+<script src="js/app.js"></script><script src="js/google-sheets.js"></script><script src="js/attendant.js"></script>
+</body>
+</html>

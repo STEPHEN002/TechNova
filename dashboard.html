@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechNova Computer Centre | Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside id="side">
+  <h2>TECHNOVA<br>COMPUTER CENTRE</h2>
+  <p>Your Reliable Technology and Stationery Partner.</p>
+  <nav><a class="on" href="dashboard.html">Dashboard</a><a href="attendant.html" id="exit">Exit admin</a></nav>
+  <small>Edit products, prices and services in your Google Sheet.</small>
+</aside>
+<main>
+  <header>
+    <button id="menu" aria-label="Menu">☰</button>
+    <h1>Dashboard</h1>
+    <span id="status" class="badge">Offline</span>
+    <button id="sync">Sync now</button>
+    <button id="setup">Connect Sheets</button>
+  </header>
+  <section class="filters">
+    <label>Period <select id="period"><option value="day">Today</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="custom">Custom</option></select></label>
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+  </section>
+  <section id="cards"></section>
+  <section id="charts"></section>
+  <section class="panel"><h3>Low-stock products</h3><ul id="low"></ul></section>
+</main>
+<dialog id="dlg">
+  <form method="dialog">
+    <h3>Connect Google Sheets</h3>
+    <label>Web app URL <input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label>Access key <input id="key" type="password"></label>
+    <button value="save">Save and sync</button> <button value="cancel">Cancel</button>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>if (!sessionStorage.getItem('tn_admin')) location.replace('attendant.html');</script>
+<script src="js/app.js"></script>
+<script src="js/google-sheets.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
