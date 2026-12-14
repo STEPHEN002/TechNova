@@ -30,7 +30,7 @@ function draw(id, title, type, labels, sets) {
   charts[id].data = { labels, datasets: sets.map(([label, data], i) => ({ label, data, backgroundColor: colours[i], borderColor: colours[i] })) };
   charts[id].update();
 }
-function top(items, type) {
+function bestSellers(items, type) {
   const t = {};
   items.filter(i => i.type === type).forEach(i => t[i.name] = (t[i.name] || 0) + Number(i.qty));
   return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -56,7 +56,7 @@ function render() {
   draw('monthly', 'Monthly sales', 'bar', months, [['Revenue', monthly.map(x => x.revenue)]]);
   draw('vs', 'Income and expenses', 'bar', months, [['Income', monthly.map(x => x.revenue)], ['Expenses', monthly.map(x => x.expense)]]);
   draw('trend', 'Net profit trend', 'line', labels, [['Net profit', week.map(x => x.profit)]]);
-  const p = top(f.items, 'product'), s = top(f.items, 'service');
+  const p = bestSellers(f.items, 'product'), s = bestSellers(f.items, 'service');
   draw('prod', 'Best-selling stationery', 'bar', p.map(x => x[0]), [['Quantity', p.map(x => x[1])]]);
   draw('serv', 'Most purchased services', 'bar', s.map(x => x[0]), [['Quantity', s.map(x => x[1])]]);
 }
