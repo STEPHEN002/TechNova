@@ -34,7 +34,7 @@ async function sync() {
     setStatus('Synced');
     window.dispatchEvent(new Event('tn-change'));
   } catch (e) {
-    console.error(e); setStatus('Synchronization failed');
+    console.error(e); setStatus('Synchronization failed: ' + e.message);
   } finally { busy = false; }
 }
 window.addEventListener('online', sync);
